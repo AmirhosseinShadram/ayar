@@ -1,0 +1,17 @@
+{
+  "id": "/ayar/",
+  "name": "عیار | معاملات طلا",
+  "short_name": "عیار",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/ayar/",
+  "scope": "/ayar/",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#191b21",
+  "icons": [
+    { "src": "/ayar/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/ayar/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
+

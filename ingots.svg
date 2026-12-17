@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <radialGradient id="shadow">
+      <stop stop-color="#542200" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#452500" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="facet" x1="0" y1=".1" x2="1" y2=".64">
+      <stop stop-color="#d78105"/>
+      <stop offset=".18" stop-color="#ffc243"/>
+      <stop offset=".33" stop-color="#fff194"/>
+      <stop offset=".46" stop-color="#fffaca"/>
+      <stop offset=".57" stop-color="#ffe571"/>
+      <stop offset=".77" stop-color="#f6af1a"/>
+      <stop offset="1" stop-color="#ffdc53"/>
+    </linearGradient>
+    <linearGradient id="front" x1=".02" y1=".75" x2=".95" y2=".35">
+      <stop stop-color="#904104"/>
+      <stop offset=".15" stop-color="#bc6904"/>
+      <stop offset=".32" stop-color="#ffbd2b"/>
+      <stop offset=".42" stop-color="#fff081"/>
+      <stop offset=".57" stop-color="#ffca35"/>
+      <stop offset=".8" stop-color="#df8809"/>
+      <stop offset=".98" stop-color="#ffc027"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".02" y1=".57" x2=".99" y2=".27">
+      <stop stop-color="#ffda59"/>
+      <stop offset=".12" stop-color="#904300"/>
+      <stop offset=".41" stop-color="#9f5200"/>
+      <stop offset=".7" stop-color="#eb9a0a"/>
+      <stop offset=".86" stop-color="#ffd247"/>
+      <stop offset="1" stop-color="#8a3d02"/>
+    </linearGradient>
+    <g id="bar" stroke-linejoin="round">
+      <path d="M5 23 10 7 62 32 89 21 93 38Q94 41 91 43L68 55Q64 57 59 55L8 30Q3 28 5 23Z" fill="url(#front)" stroke="#985003"/>
+      <path d="M63 37L89 21 93 38Q94 41 91 43L68 55Q65 56 63 56Z" fill="url(#edge)" stroke="#8f4b00"/>
+      <path d="M10 8L12 6 36-4Q40-6 44-4L86 16Q92 19 88 23L68 36Q64 39 59 37L12 14Q8 12 10 8Z" fill="#ffffbf"/>
+      <path d="M11 7L36-4Q40-6 44-4L86 16Q91 18 87 21L68 33Q64 36 59 34L12 12Q8 10 11 7Z" fill="url(#facet)" stroke="#d88a0f" stroke-width="1.2"/>
+      <path d="M14 8L37-2Q40-4 44-2L75 13M31 19 59 32Q64 34 67 31L85 20" fill="none" stroke="#fff9cd" stroke-width="1.7" opacity=".8"/>
+      <path d="M10 15L59 39 61 53M67 39 86 26" fill="none" stroke="#ffed7d" stroke-width="1.5" opacity=".68"/>
+      <path d="M7 27 60 53Q64 55 68 53L91 41" fill="none" stroke="#823a00" stroke-width="2" opacity=".55"/>
+    </g>
+    <g id="seal" stroke-width="1.6" fill="none" stroke-linejoin="round">
+      <path d="M-19 0l6-6 6 6-6 6zM-15 0l2-2 2 2-2 2zM-2-4h18m-18 4h21M-2 4H9"/>
+    </g>
+  </defs>
+  <ellipse fill="url(#shadow)" cx="48" cy="68" rx="50" ry="19" transform="rotate(16 48 68)"/>
+  <use href="#bar" transform="translate(-2 31)"/>
+  <path fill="#853f00" opacity=".6" d="M13 44 38 29 85 48 68 65 61 67Z"/>
+  <use href="#bar" transform="translate(6 17) scale(.91) rotate(-8 48 28)"/>
+  <g transform="matrix(1 .32 -1.02 .69 49 32)">
+    <use href="#seal" stroke="#fffbc0" transform="translate(.8 1.4)"/>
+    <use href="#seal" stroke="#b36105"/>
+  </g>
+</svg>
