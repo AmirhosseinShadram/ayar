@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <radialGradient id="shadow">
+      <stop stop-color="#542200" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#452500" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="reed" x2="0" y2="1">
+      <stop stop-color="#ffe776"/>
+      <stop offset=".14" stop-color="#ffbf27"/>
+      <stop offset=".3" stop-color="#9c4600"/>
+      <stop offset=".42" stop-color="#e79803"/>
+      <stop offset=".5" stop-color="#fff5a8"/>
+      <stop offset=".62" stop-color="#ee9801"/>
+      <stop offset=".83" stop-color="#893b04"/>
+      <stop offset="1" stop-color="#d08510"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".03" y1=".14" x2=".95" y2=".92">
+      <stop stop-color="#9d5103"/>
+      <stop offset=".16" stop-color="#fff395"/>
+      <stop offset=".26" stop-color="#ffffdc"/>
+      <stop offset=".44" stop-color="#e59c10"/>
+      <stop offset=".57" stop-color="#a44c00"/>
+      <stop offset=".82" stop-color="#ffe16c"/>
+      <stop offset="1" stop-color="#c57305"/>
+    </linearGradient>
+    <linearGradient id="die" x1="0" y1=".1" x2="1" y2=".7">
+      <stop stop-color="#ffe462"/>
+      <stop offset=".24" stop-color="#ffe889"/>
+      <stop offset=".46" stop-color="#fff7a4"/>
+      <stop offset=".68" stop-color="#ffcc40"/>
+      <stop offset="1" stop-color="#ef9412"/>
+    </linearGradient>
+    <clipPath id="reedLimit"><circle cx="8" r="41.75"/></clipPath>
+    <g id="mint" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-21 13h42m-40-3h38m-32-3V0h26v7M-9-3c-3-7 5-10 9-16 4 6 12 9 9 16zM0-19v-5M-10-3h20M-4 9V7Q-4 4 0 3Q4 4 4 7v2"/>
+      <path d="M-18 9v-20l2-4 2 4v20M-19-7h6M18 9v-20l-2-4-2 4v20M19-7h-6M-9 4v3M9 4v3"/>
+      <path d="M-12 18h24M-6 22H6"/>
+      <path d="M-25 7Q-30-10-13-22M25 7Q30-10 13-22" stroke-dasharray="2 4"/>
+    </g>
+  </defs>
+  <ellipse fill="url(#shadow)" cx="45" cy="87" rx="33" ry="7"/>
+  <g transform="translate(45 46) rotate(17) scale(.84 1)">
+    <path d="M0-42H8a42 42 0 0 1 0 84H0Z" fill="url(#reed)" stroke="#935201"/>
+    <path clip-path="url(#reedLimit)" d="M16-38h13m-9 3h14m-9 3h14m-10 3h14m-12 3h14m-12 3h14m-12 3h14m-12 3h14m-13 3h14m-13 3h14m-13 3h14m-14 3h14m-14 3h14m-14 3h14m-14 3h14m-14 3h14m-14 3h14m-15 3h14m-15 3h14m-15 3h14m-16 3h14m-16 3h14m-16 3h14m-17 3h14m-17 3h14m-18 3h14m-19 3h14" stroke="#833a01" stroke-width="1.3" opacity=".65"/>
+    <circle r="42" fill="url(#rim)" stroke="#b56606" stroke-width="1.1"/>
+    <circle r="39.8" fill="url(#die)" stroke="#fff9b8" stroke-width="1.4"/>
+    <circle r="37" fill="none" stroke="#ad5d00" stroke-width="2.8" stroke-dasharray="1.66 2.15"/>
+    <circle r="33" fill="none" stroke="#a25103" stroke-width="1.6"/>
+    <circle r="31.6" fill="none" stroke="#fffcd0" stroke-width="1.4"/>
+    <g fill="none" stroke-width="2.5">
+      <use href="#mint" stroke="#fffbbb" transform="translate(-1.3 -1.6)"/>
+      <use href="#mint" stroke="#a95a06"/>
+    </g>
+    <path d="M-38 2a38 38 0 0 1 18-34" fill="none" stroke="#fffdd5" stroke-width="2.4" opacity=".72"/>
+    <path d="M37 3a37 37 0 0 1-15 28" fill="none" stroke="#ffed87" stroke-width="1.4"/>
+  </g>
+</svg>

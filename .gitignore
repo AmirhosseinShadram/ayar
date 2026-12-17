@@ -1,0 +1,9 @@
+/data/
+/node_modules/
+
+/*.zip
+/*.fa.md
+.env*
+*.sqlite*
+/design/image-prompt.md
+/design/bullion-source.png
