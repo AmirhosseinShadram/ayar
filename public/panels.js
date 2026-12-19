@@ -241,7 +241,7 @@ function orders(s) {
     (!f.shop||f.shop===shopOfOrder(o)) &&
     (!f.product||f.product===o.productId) && (!f.day||date(o.createdAt)===f.day) &&
     (!f.side||o.side===f.side) && (!f.from||orderDay(o.createdAt)>=f.from) && (!f.to||orderDay(o.createdAt)<=f.to) &&
-    matches([o.code,o.customer,o.name,users.get(o.customerId)?.accountingCode,
+    matches([o.code,users.get(o.customerId)?.name??o.customer,o.name,users.get(o.customerId)?.accountingCode,
       users.get(shopOfOrder(o))?.name,users.get(shopOfOrder(o))?.accountingCode].join(' '),f.query));
   const refresh = iconBtn('refresh','refresh','به‌روزرسانی');
   const action=selectedAccount?link(selectedAccount.role==='admin'?'admins':'customers','بازگشت به فهرست'):
