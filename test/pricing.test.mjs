@@ -52,6 +52,31 @@ function assertPrices(product, buy, sell) {
   assert.equal(last.sell, sell);
 }
 
+test('one tariff group prices customer and shop requests and stores unique accounting codes',options,async t=>{
+  const {manager,shop,customer,product,quote}=await setup(t);
+  const {id,buy,sell}=product;
+  const group=await manager.request('price-groups',{name:'گروه آزمایشی'});
+  const fee={id,groupId:group.id,version:0,amount:46_083};
+  await shop.request('price-groups/rates',fee,403);
+  await manager.request('price-groups/rates',fee);
+  await manager.request('price-groups/rates',fee,409);
+  await shop.request('offsets',{id,buyOffset:2000,sellOffset:-3000});
+  const old=await customer.request('preview',quote);
+  const person=customer.initial.user;
+  const details={id:person.id,version:0,name:person.name,phone:person.phone,tradingEnabled:true,priceGroupId:group.id};
+  const updated=await manager.request('users/update',{...details,accountingCode:'ac-۱۲۳'});
+  assert.equal(updated.accountingCode,'AC-123');
+  const owner=shop.initial.user;
+  const shopDetails={id:owner.id,version:0,name:owner.name,priceGroupId:group.id};
+  await manager.request('users/update',{...shopDetails,accountingCode:'AC-123'},409);
+  await manager.request('users/update',{...shopDetails,accountingCode:'SH-123'});
+  await customer.request('orders',{previewId:old.id,key:'stale-group-quote'},409);
+  assert.equal((await customer.state()).products[0].buy,buy+12_000);
+  assert.equal((await customer.request('preview',{...quote,side:'sell'})).rate,sell-13_000);
+  assert.equal((await shop.request('preview',quote)).rate,buy+10_000);
+  assert.equal((await shop.request('preview',{...quote,side:'sell'})).rate,sell-10_000);
+});
+
 test('shop prices, customers, quotes and orders are isolated per shop, including direct customers', options, async t => {
   const { login, manager, shop, customer, product, quote } = await setup(t);
   const { id, buy, sell } = product;
@@ -134,10 +159,11 @@ test('invalid or stale edits are atomic, and base rate updates preserve signed o
 
 test('new products have no simulated history and totals round exactly near the allowed maximum', options, async t => {
   const { manager, shop, customer } = await setup(t);
-  const { id } = await manager.request('products', {
-    name: 'طلای آزمایشی', unit: 'گرم', days: 0, buy: 9_999_999_998, sell: 9_999_999_000,
+  const { id, days } = await manager.request('products', {
+    name: 'طلای آزمایشی', unit: 'گرم', buy: 9_999_999_998, sell: 9_999_999_000,
     buyOpen: true, sellOpen: true, buyMin: 1, buyMax: 1_000_000, sellMin: 1, sellMax: 1_000_000,
   });
+  assert.equal(days, 0);
   await manager.request('products/status', { id, active: true });
   await shop.request('offsets', { id, buyOffset: 3, sellOffset: 0 }, 400);
   await shop.request('offsets', { id, buyOffset: 1, sellOffset: 0 });
@@ -172,7 +198,6 @@ test('orders lock each effective price and keep the base and adjustment private'
     assert.equal(recorded.baseRate, product[side]);
     assert.equal(recorded.offset, offset);
     await manager.request('orders/status', { id: order.id, action: 'approved' });
-    await manager.request('orders/status', { id: order.id, action: 'settled' });
     const ledger = (await customer.state()).ledger.find(item => item.orderId === order.id);
     assert.equal(ledger.cash, side === 'buy' ? -order.total : order.total);
   }

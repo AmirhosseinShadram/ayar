@@ -123,18 +123,15 @@ try {
   await press(order, 'details');
   await visible(dialog.getByText(n(26_000_000), { exact: true }));
   await visible(dialog.getByText(n(buy), { exact: true }));
-  await submit(dialog.locator('button[value="approved"]'));
-  await visible(order.getByText('در انتظار تسویه', { exact: true }));
-  await press(order, 'details');
-  await submit(dialog.locator('[data-form="settle"] [type="submit"]'));
-  await visible(order.getByText('تسویه‌شده', { exact: true }));
+  await visible(dialog.getByRole('button', { name: 'حذف معامله' }));
+  await dialog.getByRole('button', { name: 'تأیید معامله' }).click();
+  await visible(order.getByText('تأییدشده', { exact: true }));
 
   await switchTo('customer', 'مشتری');
   await sidebar.locator('[data-page="ledger"]').click();
-  await visible(order.getByText('تسویه‌شده', { exact: true }));
   await visible(page.locator('.stats').getByText(/۶٫۲۵\s*گرم/));
   assert.deepEqual(errors, []);
-  console.log('Super admin approved and settled the order. The customer ledger now shows 6.25 g.');
+  console.log('The confirmed order is reflected in the customer balance.');
 
   // An independent phone session sees a server conflict when its open quote is superseded.
   const phone = await browser.newPage({ viewport:{width:390,height:844}, isMobile:true, hasTouch:true,
