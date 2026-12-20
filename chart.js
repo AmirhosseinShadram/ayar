@@ -48,7 +48,7 @@ export function chart(s) {
   const options = s.products.filter(i=>i.active).map(item=>[item.id,item.name]);
   const unit = s.user.role === 'super' ? 'خرید پایه' : 'خرید';
   const heading = `<header class="chart-head"><div class="product-picker">${photo(p)}<div>
-    <div class="pick-name">${e(p.name)} ${icon('down',16)}</div><small>${isExpired(p)?'منقضی':`قیمت ${unit} هر ${e(p.unit)}`}${p.sampleHistory?' · نمودار نمونه':''}</small></div>
+    <div class="pick-name">${e(p.name)} ${icon('down',16)}</div><small>${isExpired(p)?'منقضی':`قیمت ${unit} هر ${e(p.unit)}`}${p.groupPriced?' · پیش از اختلاف گروه':''}${p.sampleHistory?' · نمودار نمونه':''}</small></div>
     ${select('instrument',p.id,options,'aria-label="کالای نمودار"')}</div>
     <div class="tabs">${ranges.map(([key,title])=>`<button data-action="range" data-id="${key}" aria-pressed="${s.days===key}">${title}</button>`).join('')}</div></header>
     <div class="chart-price">${tomans(p.buy)}${change(items)}</div>`;

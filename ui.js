@@ -32,9 +32,16 @@ const lines = {
   gold:'M5 8 2 18h14l3-10ZM16 18h6L19 8M5 8l4-3h10v3',
 };
 export const icon = (name, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${lines[name]}"/></svg>`;
-export const brand = '<div class="brand"><img src="/ayar/mark.svg" alt="" width="44" height="42"><strong>عیار</strong></div>';
-export const labels = { super:'سوپرادمین', admin:'مغازه‌دار', customer:'مشتری', buy:'خرید', sell:'فروش', pending:'در انتظار تأیید', approved:'تأییدشده', rejected:'ردشده', due:'در انتظار تسویه', settled:'تسویه‌شده', none:'—' };
+export const brand = '<div class="brand"><img src="./mark.svg" alt="" width="44" height="42"><strong>عیار</strong></div>';
+export const labels = { super:'سوپرادمین', admin:'مغازه‌دار', customer:'مشتری', buy:'خرید', sell:'فروش', pending:'در انتظار تأیید', approved:'تأییدشده', rejected:'ردشده' };
+export function orderNoticeTitle(order) {
+  const person=order.customer?` ${order.customer}`:'';
+  if (order.status==='approved') return `معامله${person} تأیید شد`;
+  if (order.status==='rejected') return `معامله${person} رد شد`;
+  return `درخواست ${labels[order.side]??'معامله'}${person}`;
+}
 export const roleIcons = {super:'admin', admin:'shop', customer:'user'};
+export const fontSizes = [['small','کوچک'],['normal','معمولی'],['large','بزرگ']];
 const format = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 3 });
 export const n = value => format.format(value);
 export const signed = value => `<bdi dir="ltr">${value > 0 ? '+' : ''}${n(value)}</bdi>`;
@@ -51,24 +58,37 @@ export function milli(value) {
 export const total = (rate, qty) => Number((BigInt(rate)*BigInt(qty)+500n)/1000n);
 const formatter = options => new Intl.DateTimeFormat('fa-IR-u-ca-persian', {timeZone:'Asia/Tehran', ...options}).format;
 export const date = formatter({dateStyle:'medium'});
+export const orderDay = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Tehran', year:'numeric', month:'2-digit', day:'2-digit'}).format;
 export const today = formatter({year:'numeric', month:'long', day:'numeric', weekday:'long'});
 export const time = formatter({hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+export const timeSeconds = formatter({hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'});
 export const shortDate = formatter({month:'short', day:'numeric'});
 export const stamp = t => `${date(t)} · <bdi>${time(t)}</bdi>`;
 export const tomans = value => `<span class="money"><bdi>${n(value)}</bdi> <small>تومان</small></span>`;
+export const stackedRate = (amount, perGram) => `<span><bdi class="money">${n(amount)}</bdi>${perGram===undefined?'':`<small class="sub"><bdi>${n(perGram)}</bdi></small>`}</span>`;
+export const quoteFactor = unit => unit==='گرم'?4.6083:1;
+export const displayedQuote = (product, side) => product.mithqalRates?.[side] ?? Math.round(product[side]*quoteFactor(product.unit));
+export function orderMithqalQuote(order) {
+  const name=order.name.replace(/[\s\u200c]/g,'');
+  if (order.unit!=='گرم'||!/^آبشدهنقد(?:فردا|پسفردا)$/.test(name)) return null;
+  return order.manualQuote ?? Math.round(order.rate*quoteFactor(order.unit));
+}
 export const tag = (text, tone='') => `<span class="tag ${tone}">${e(text)}</span>`;
-export const status = key => key === 'none' ? '—' : tag(labels[key], ({pending:'amber',approved:'green',settled:'green',rejected:'red',due:'amber'})[key]);
+export const status = key => tag(labels[key],key==='pending'?'amber':key==='approved'?'green':'red');
 export const empty = text => `<div class="empty">${icon('box',29)}${text}</div>`;
-export const art = p => p.unit === 'عدد' ? 'coin' : p.name.includes('۱۸') || p.name.includes('18') ? 'ring' : p.name.includes('پس') ? 'ingots' : 'ingot';
-export const photo = p => `<img class="product-art" width="46" height="46" src="/ayar/${art(p)}.svg" alt="">`;
+const isSilver = p => p.category==='نقره' || p.name.includes('نقره');
+export const art = p => isSilver(p) || p.name.startsWith('شمش') || p.category==='شمش طلا' ? 'ingot'
+  : p.unit === 'عدد' ? 'coin' : p.name.includes('۱۸') || p.name.includes('18') ? 'ring' : p.name.includes('پس') ? 'ingots' : 'ingot';
+export const photo = p => `<img class="product-art${isSilver(p)?' silver-art':''}" width="46" height="46" src="./${art(p)}.svg" alt="">`;
 export const instrument = (p, sub='') => `<span class="instrument">${photo(p)}<span><b>${e(p.name)}</b>${sub ? `<small>${sub}</small>` : ''}</span></span>`;
 export const isExpired = p => p.expiresAt != null && p.expiresAt <= Date.now();
-export const canTrade = (s,p,side) => !!p && navigator.onLine && s.connected && s.marketOpen && p.active && !isExpired(p) && p[side+'Open'];
+export const canTrade = (s,p,side) => !!p && navigator.onLine && s.connected && s.marketOpen && s.user.tradingEnabled!==false && p.active && !isExpired(p) && p[side+'Open'];
 export const select = (name, value, options, extra='') => `<select name="${name}" ${extra}>${options.map(([key,title]) => `<option value="${e(key)}" ${key===value?'selected':''}>${e(title)}</option>`).join('')}</select>`;
 export const iconBtn = (action, name, title, size=20, more='') => `<button type="button" class="icon-btn" data-action="${action}" aria-label="${title}" title="${title}" ${more}>${icon(name,size)}</button>`;
 export const link = (page,text) => `<button class="link" data-page="${page}">${text}${icon('left',17)}</button>`;
-export function table(head, rows, message='موردی پیدا نشد.', cls='') {
+export function table(head, rows, message='موردی پیدا نشد.', cls='', rowClasses=[]) {
   if (!rows.length) return empty(message);
   return `<div class="table-wrap ${cls}"><table><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>
-  <tbody>${rows.map(row=>`<tr>${row.map((cell,i)=>`<td data-label="${e(head[i])}">${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  <tbody>${rows.map((row,index)=>`<tr${rowClasses[index]?` class="${e(rowClasses[index])}"`:''}>${row.map((cell,i)=>`<td data-label="${e(head[i])}">${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
+
